@@ -1,0 +1,79 @@
+# Rime 基础共享配置（MIT License）
+# encoding: utf-8
+#
+# 本文件提供给 Rime 共享目录（SharedSupport）作为最低优先级的默认基线配置。
+# config_version 刻意保持较低，确保用户目录自带的 default.yaml 能够正常覆盖生效。
+
+config_version: '0.1.0'
+
+# 共享目录不预置具体方案，由用户方案目录或 default.custom.yaml 指定
+schema_list: []
+
+# 方案选单
+switcher:
+  caption: '〔方案选单〕'
+  hotkeys:
+    - Control+grave
+    - Control+Shift+grave
+    - F4
+  save_options:
+    - full_shape
+    - ascii_punct
+    - simplification
+    - extended_charset
+    - zh_hant
+    - zh_hans
+    - zh_hant_tw
+  fold_options: true
+  abbreviate_options: true
+  option_list_separator: ' / '
+
+# 候选菜单
+menu:
+  page_size: 5
+
+# 标点符号预设
+punctuator:
+  # 数字后紧跟下列分隔符时按数字分隔符处理（librime >= 1.13.0）
+  # 若需数字后标点直接上屏，可在补丁中配置 digit_separator_action: commit（librime >= 1.13.1）
+  digit_separators: ',.:'
+  full_shape:
+    __include: punctuation:/full_shape
+  half_shape:
+    __include: punctuation:/half_shape
+
+# 默认按键绑定
+key_binder:
+  bindings:
+    __patch:
+      - key_bindings:/emacs_editing
+
+# 候选选择按键
+selector:
+  __patch:
+    bindings:
+      __include: key_bindings:/rotate_candidate_with_tab
+    linear/bindings:
+      __include: key_bindings:/rotate_candidate_with_tab
+    vertical/bindings:
+      __include: key_bindings:/rotate_candidate_with_tab
+    vertical/linear/bindings:
+      __include: key_bindings:/rotate_candidate_with_tab
+
+# 通用模式识别
+recognizer:
+  patterns:
+    email: '^[A-Za-z][-_.0-9A-Za-z]*@.*$'
+    uppercase: '[A-Z][-_+.''0-9A-Za-z]*$'
+    url: '^(www[.]|https?:|ftp[.:]|mailto:|file:).*$|^[a-z]+[.].+$'
+
+# 中英文切换
+ascii_composer:
+  good_old_caps_lock: true
+  switch_key:
+    Caps_Lock: clear
+    Control_L: noop
+    Control_R: noop
+    Shift_L: inline_ascii
+    Shift_R: commit_text
+    Eisu_toggle: clear
