@@ -24,6 +24,10 @@ switcher:
     - zh_hant
     - zh_hans
     - zh_hant_tw
+    - s2s
+    - s2t
+    - s2hk
+    - s2tw
   fold_options: true
   abbreviate_options: true
   option_list_separator: ' / '
